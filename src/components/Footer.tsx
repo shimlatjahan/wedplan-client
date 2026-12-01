@@ -124,7 +124,7 @@ export default function Footer() {
               </svg>
             </a>
 
-            {/* Twitter / X */}
+            
             <a
               href="https://twitter.com"
               target="_blank"
