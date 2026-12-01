@@ -41,7 +41,7 @@ export default function SignInPage() {
         return;
       }
 
-      // সার্ভার থেকে ইউজারের ফ্রেশ রোল ও ব্লক স্ট্যাটাস আনা হচ্ছে
+      
       const { data } = await api.get("/api/users/me");
       const role = data?.user?.role || "customer";
 

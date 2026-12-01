@@ -22,7 +22,7 @@ export default function Navbar() {
   const { data: session, isPending } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Dashboard পেজে আলাদা Sidebar লেআউট থাকবে, তাই সেখানে পাবলিক Navbar দেখাব না
+  
   if (pathname?.startsWith("/dashboard")) {
     return null;
   }
@@ -68,7 +68,7 @@ export default function Navbar() {
           <span>WedPlan</span>
         </Link>
 
-        {/* Desktop Navigation */}
+      
         <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link

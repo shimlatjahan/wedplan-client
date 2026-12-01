@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   Search,
   Building2,
@@ -16,6 +17,12 @@ import {
   CalendarHeart,
   ArrowRight,
   Loader2,
+  Award,
+  Clock,
+  CreditCard,
+  UserCheck,
+  CalendarCheck2,
+  PartyPopper,
 } from "lucide-react";
 import api from "@/lib/api";
 import ServiceCard, { PublicService } from "@/components/ServiceCard";
@@ -28,6 +35,56 @@ const CATEGORY_CARDS = [
   { name: "Decoration", icon: Sparkles, desc: "Floral stages, lighting & theme setups" },
   { name: "Makeup & Styling", icon: Palette, desc: "Bridal makeovers & groom styling" },
   { name: "Music & Entertainment", icon: Music, desc: "Live bands, DJs & cultural programs" },
+];
+
+const WHY_CHOOSE_ITEMS = [
+  {
+    icon: ShieldCheck,
+    title: "Admin-Verified Vendors",
+    desc: "Every wedding service goes through manual quality and authenticity review before going live.",
+  },
+  {
+    icon: CreditCard,
+    title: "Transparent Package Pricing",
+    desc: "Compare clear package rates upfront with zero hidden charges or last-minute surprises.",
+  },
+  {
+    icon: Clock,
+    title: "Real-Time Booking Tracking",
+    desc: "Send booking requests in seconds and track vendor approval status live from your dashboard.",
+  },
+  {
+    icon: Award,
+    title: "Top-Rated Pro Professionals",
+    desc: "Spot trusted Pro-badged vendors with proven track records across Bangladesh.",
+  },
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: "01",
+    icon: Search,
+    title: "Discover & Compare",
+    desc: "Browse verified venues, photographers, caterers, and decorators filtered by city, category, and budget.",
+  },
+  {
+    step: "02",
+    icon: UserCheck,
+    title: "Send Booking Request",
+    desc: "Pick your wedding date and venue location, add custom notes, and submit your request directly to the vendor.",
+  },
+  {
+    step: "03",
+    icon: CalendarCheck2,
+    title: "Get Instant Confirmation",
+    desc: "Vendors review your event details and confirm availability right inside your WedPlan dashboard.",
+  },
+  {
+    step: "04",
+    icon: PartyPopper,
+    title: "Celebrate Stress-Free",
+    desc: "Keep all your confirmed wedding vendors organized in one place and enjoy your big day.",
+  },
 ];
 
 export default function HomePage() {
@@ -60,7 +117,12 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-amber-50/60 py-16 md:py-24 border-b">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center"
+        >
           <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100/80 px-4 py-1.5 text-xs font-semibold text-rose-700 mb-6">
             <CalendarHeart className="h-3.5 w-3.5" />
             All-in-One Wedding Planning Marketplace
@@ -113,10 +175,10 @@ export default function HomePage() {
               Direct Booking & Payment Tracking
             </span>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Browse by Category */}
+      {/* Dynamic Section 2: Wedding Service Categories */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end mb-8">
           <div>
@@ -137,30 +199,37 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORY_CARDS.map((cat) => {
+          {CATEGORY_CARDS.map((cat, idx) => {
             const Icon = cat.icon;
             return (
-              <Link
+              <motion.div
                 key={cat.name}
-                href={`/services?category=${encodeURIComponent(cat.name)}`}
-                className="group flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-rose-300 hover:shadow-md"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 group-hover:text-rose-600 transition">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-500">{cat.desc}</p>
-                </div>
-              </Link>
+                <Link
+                  href={`/services?category=${encodeURIComponent(cat.name)}`}
+                  className="group flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-rose-300 hover:shadow-md"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 group-hover:text-rose-600 transition">
+                      {cat.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-500">{cat.desc}</p>
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
       </section>
 
-      {/* Featured / Latest Wedding Services */}
+      {/* Dynamic Section 1: Featured Wedding Services */}
       <section className="bg-slate-50/80 py-16 border-y">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end mb-8">
@@ -191,18 +260,109 @@ export default function HomePage() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
               {services.map((service) => (
                 <ServiceCard key={service._id} service={service} />
               ))}
-            </div>
+            </motion.div>
           )}
+        </div>
+      </section>
+
+      {/* Additional Section 1 (Required): Why Choose WedPlan? */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-semibold uppercase tracking-wider text-rose-600">
+            Built for Peace of Mind
+          </span>
+          <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+            Why Choose WedPlan?
+          </h2>
+          <p className="mt-2 text-sm text-slate-500">
+            We take the stress out of wedding coordination with verified professionals and clear booking workflows.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY_CHOOSE_ITEMS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-rose-200 transition"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600 mb-4">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-slate-900">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Additional Section 2 (Selected): How WedPlan Works */}
+      <section className="bg-rose-50/50 py-16 border-t">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-semibold uppercase tracking-wider text-rose-600">
+              Simple 4-Step Process
+            </span>
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+              How WedPlan Works
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              From discovering vendors to confirming your wedding date in just a few clicks.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_IT_WORKS_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={step.step}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  className="relative rounded-2xl border border-rose-100 bg-white p-6 shadow-sm"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-600 text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-2xl font-extrabold text-rose-100">{step.step}</span>
+                  </div>
+                  <h3 className="font-bold text-slate-900">{step.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500">{step.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Vendor CTA Section */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-gradient-to-r from-rose-600 to-rose-700 p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="rounded-2xl bg-gradient-to-r from-rose-600 to-rose-700 p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6"
+        >
           <div className="space-y-3 max-w-xl text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
               <ShieldCheck className="h-4 w-4" />
@@ -233,7 +393,7 @@ export default function HomePage() {
               </Button>
             </Link>
           </div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );
