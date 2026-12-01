@@ -159,7 +159,7 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      
       {mobileOpen && (
         <div className="md:hidden border-t bg-white px-4 py-4 space-y-3">
           {navLinks.map((link) => (
