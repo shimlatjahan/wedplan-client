@@ -56,7 +56,7 @@ export const auth = betterAuth({
     },
   },
 
-  // Security Hook: পাবলিক রেজিস্ট্রেশনে কেউ যেন 'admin' রোল নিতে না পারে
+  
   databaseHooks: {
     user: {
       create: {
