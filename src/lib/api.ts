@@ -6,7 +6,7 @@ const api = axios.create({
   withCredentials: true,
 });
 
-// প্রতিটি Express API রিকোয়েস্টের আগে Better Auth থেকে JWT নিয়ে Header-এ বসাবে
+
 api.interceptors.request.use(async (config) => {
   try {
     const { data } = await authClient.token();
@@ -14,7 +14,7 @@ api.interceptors.request.use(async (config) => {
       config.headers.Authorization = `Bearer ${data.token}`;
     }
   } catch {
-    // Public route হলে টোকেন না থাকলেও চলবে
+    
   }
   return config;
 });
