@@ -312,7 +312,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Additional Section 2 (Selected): How WedPlan Works */}
+      
       <section className="bg-rose-50/50 py-16 border-t">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
