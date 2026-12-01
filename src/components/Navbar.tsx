@@ -62,7 +62,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        {/* Logo */}
+      
         <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-rose-600">
           <Heart className="h-6 w-6 fill-rose-600 text-rose-600" />
           <span>WedPlan</span>
@@ -149,7 +149,7 @@ export default function Navbar() {
           )}
         </nav>
 
-        {/* Mobile Hamburger */}
+     
         <button
           className="md:hidden p-2 text-slate-700"
           onClick={() => setMobileOpen(!mobileOpen)}
