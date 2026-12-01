@@ -229,7 +229,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dynamic Section 1: Featured Wedding Services */}
+      
       <section className="bg-slate-50/80 py-16 border-y">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end mb-8">
@@ -275,7 +275,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Additional Section 1 (Required): Why Choose WedPlan? */}
+      
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold uppercase tracking-wider text-rose-600">
