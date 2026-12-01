@@ -149,7 +149,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Copyright */}
+      
       <div className="border-t border-slate-800 py-5 text-center text-xs text-slate-400">
         © {year} WedPlan. All rights reserved. Crafted with love for your special day.
       </div>
