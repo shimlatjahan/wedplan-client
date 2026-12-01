@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Heart, Menu, X, LayoutDashboard, Settings, LogOut, User } from "lucide-react";
@@ -86,33 +87,34 @@ export default function Navbar() {
             <div className="h-9 w-24 animate-pulse rounded-md bg-slate-100" />
           ) : !user ? (
             <div className="flex items-center gap-3">
-              <Button variant="ghost" asChild>
-                <Link href="/sign-in">Sign In</Link>
-              </Button>
-              <Button className="bg-rose-600 hover:bg-rose-700 text-white" asChild>
-                <Link href="/sign-up">Sign Up</Link>
-              </Button>
+              <Link href="/sign-in">
+                <Button variant="ghost">Sign In</Button>
+              </Link>
+              <Link href="/sign-up">
+                <Button className="bg-rose-600 hover:bg-rose-700 text-white">Sign Up</Button>
+              </Link>
             </div>
           ) : (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50/50 py-1 pl-1.5 pr-3 hover:bg-rose-100/60 transition">
-                  {user.image ? (
-                    <img
-                      src={user.image}
-                      alt={user.name}
-                      className="h-8 w-8 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-600 text-xs font-bold text-white">
-                      {user.name?.charAt(0).toUpperCase() || <User className="h-4 w-4" />}
-                    </div>
-                  )}
-                  <span className="text-sm font-medium text-slate-800 max-w-[120px] truncate">
-                    {user.name}
-                  </span>
-                </button>
+              <DropdownMenuTrigger className="flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50/50 py-1 pl-1.5 pr-3 hover:bg-rose-100/60 transition outline-none">
+                {user.image ? (
+                  <Image
+                    src={user.image}
+                    alt={user.name || "User"}
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-600 text-xs font-bold text-white">
+                    {user.name?.charAt(0).toUpperCase() || <User className="h-4 w-4" />}
+                  </div>
+                )}
+                <span className="text-sm font-medium text-slate-800 max-w-[120px] truncate">
+                  {user.name}
+                </span>
               </DropdownMenuTrigger>
+
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
                   <p className="text-sm font-semibold">{user.name}</p>
@@ -121,24 +123,26 @@ export default function Navbar() {
                   </p>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href={dashboardHref} className="flex items-center gap-2">
-                    <LayoutDashboard className="h-4 w-4" />
-                    <span>Dashboard</span>
-                  </Link>
+                <DropdownMenuItem
+                  onClick={() => router.push(dashboardHref)}
+                  className="cursor-pointer flex items-center gap-2"
+                >
+                  <LayoutDashboard className="h-4 w-4" />
+                  <span>Dashboard</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/dashboard/profile" className="flex items-center gap-2">
-                    <Settings className="h-4 w-4" />
-                    <span>Profile Settings</span>
-                  </Link>
+                <DropdownMenuItem
+                  onClick={() => router.push("/dashboard/profile")}
+                  className="cursor-pointer flex items-center gap-2"
+                >
+                  <Settings className="h-4 w-4" />
+                  <span>Profile Settings</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={handleLogout}
-                  className="cursor-pointer text-red-600 focus:text-red-600"
+                  className="cursor-pointer text-red-600 focus:text-red-600 flex items-center gap-2"
                 >
-                  <LogOut className="mr-2 h-4 w-4" />
+                  <LogOut className="h-4 w-4" />
                   <span>Logout</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -172,24 +176,26 @@ export default function Navbar() {
 
           {!user ? (
             <div className="flex flex-col gap-2 pt-2 border-t">
-              <Button variant="outline" asChild onClick={() => setMobileOpen(false)}>
-                <Link href="/sign-in">Sign In</Link>
-              </Button>
-              <Button
-                className="bg-rose-600 hover:bg-rose-700 text-white"
-                asChild
-                onClick={() => setMobileOpen(false)}
-              >
-                <Link href="/sign-up">Sign Up</Link>
-              </Button>
+              <Link href="/sign-in" onClick={() => setMobileOpen(false)}>
+                <Button variant="outline" className="w-full">
+                  Sign In
+                </Button>
+              </Link>
+              <Link href="/sign-up" onClick={() => setMobileOpen(false)}>
+                <Button className="w-full bg-rose-600 hover:bg-rose-700 text-white">
+                  Sign Up
+                </Button>
+              </Link>
             </div>
           ) : (
             <div className="space-y-2 pt-2 border-t">
               <div className="flex items-center gap-2 py-1">
                 {user.image ? (
-                  <img
+                  <Image
                     src={user.image}
-                    alt={user.name}
+                    alt={user.name || "User"}
+                    width={32}
+                    height={32}
                     className="h-8 w-8 rounded-full object-cover"
                   />
                 ) : (
