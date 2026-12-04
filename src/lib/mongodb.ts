@@ -11,11 +11,26 @@ const globalForMongo = globalThis as unknown as {
   _mongoClient?: MongoClient;
 };
 
-const client = globalForMongo._mongoClient ?? new MongoClient(uri);
+function getClient(): MongoClient {
+  if (!globalForMongo._mongoClient) {
+    const client = new MongoClient(uri, {
+      maxPoolSize: 10,
+      minPoolSize: 0,
+      maxIdleTimeMS: 10000,
+      serverSelectionTimeoutMS: 10000,
+      socketTimeoutMS: 45000,
+    });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForMongo._mongoClient = client;
+    client.on("topologyClosed", () => {
+      globalForMongo._mongoClient = undefined;
+    });
+
+    globalForMongo._mongoClient = client;
+  }
+  return globalForMongo._mongoClient;
 }
+
+const client = getClient();
 
 export const db = client.db(dbName);
 export default client;

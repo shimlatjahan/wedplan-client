@@ -6,8 +6,7 @@ import { db } from "./mongodb";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
-  secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  
 
   emailAndPassword: {
     enabled: true,
